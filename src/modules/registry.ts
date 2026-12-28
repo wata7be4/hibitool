@@ -1,6 +1,7 @@
 import type { ToolModule } from '../types/module';
 import { CharCounterTool } from './char-counter';
 import { ImageResizerTool } from './image-resizer';
+import { PasswordGeneratorTool } from './password-generator';
 import { QrGeneratorTool } from './qr-generator';
 
 export const MAX_MODULES = 12;
@@ -41,6 +42,18 @@ export const TOOL_MODULES: readonly ToolModule[] = [
     keywords: ['qr', 'QRコード', 'wifi', 'URL', 'svg', 'png', 'バーコード'],
     highlights: ['Wi-Fi QR対応', 'PNG / SVG'],
     component: QrGeneratorTool,
+  },
+  {
+    id: 'password-generator',
+    name: 'パスワード生成・強度診断',
+    shortDescription:
+      'crypto.getRandomValues による端末内乱数生成と、エントロピー・弱点パターン診断を完全ローカルで実行。',
+    category: 'utility',
+    addedAt: '2026-12-28',
+    icon: 'wrench',
+    keywords: ['パスワード', '生成', '強度', 'セキュリティ', '乱数', 'crypto', 'password'],
+    highlights: ['CSPRNG端末内生成', '強度・弱点診断'],
+    component: PasswordGeneratorTool,
   },
 ];
 
