@@ -3,6 +3,7 @@ import { CharCounterTool } from './char-counter';
 import { ImageResizerTool } from './image-resizer';
 import { PasswordGeneratorTool } from './password-generator';
 import { QrGeneratorTool } from './qr-generator';
+import { TextDiffTool } from './text-diff';
 
 export const MAX_MODULES = 12;
 
@@ -18,6 +19,18 @@ export const TOOL_MODULES: readonly ToolModule[] = [
     keywords: ['文字', '行数', 'バイト', '原稿用紙', '絵文字', 'count', 'text', 'utf8'],
     highlights: ['書記素・絵文字対応', '目標進捗バー'],
     component: CharCounterTool,
+  },
+  {
+    id: 'text-diff',
+    name: 'テキスト差分比較（Diff）',
+    shortDescription:
+      '2つの文章や設定テキストを行単位・文字単位でブラウザ内比較。統合・左右ビューやUnified Diff出力に対応。',
+    category: 'text',
+    addedAt: '2026-12-28',
+    icon: 'text',
+    keywords: ['差分', 'diff', '比較', '文章', 'テキスト', '変更', 'compare', 'merge'],
+    highlights: ['行内文字ハイライト', '統合 / 左右表示'],
+    component: TextDiffTool,
   },
   {
     id: 'image-resizer',
