@@ -6,7 +6,7 @@
 - **スケジュール（Cron）**: `CRON_TZ=Asia/Tokyo 0 2 * * *`
 - **モデル**: `Flash`
 - **プロジェクト**: `日々ツール開発`（`wata7be4/hibitool` とご意見スプレッドシートを紐付け済み）
-- **対象リポジトリ**: `wata7be4/hibitool`（ブランチ: `main`）
+- **対象リポジトリ**: `wata7be4/hibitool`（ブランチ: `evolve/<YYYY-MM-DD>` → `main` へ自動マージ）
 
 ## 手順
 1. 新しいチャット（またはプロジェクト内チャット）で `/automation` を入力します。
@@ -48,7 +48,7 @@
    - 変更箇所が正しく動作すること
    - デスクトップ幅・モバイル幅（390px）で表示崩れや横はみ出しがないこと
    - コンソールエラー 0件、外部オリジン通信 0件であること
-5. 検証がすべて通ったら `gh auth status`（`gh auth setup-git` は実行しない）を実行してから `main` にコミットして `git push origin main` する（GitHub Actions が自動でテスト・ビルド・GitHub Pages 公開を実行する）。
+5. 検証がすべて通ったら、`gh auth status`（`gh auth setup-git` は実行しない）を実行したうえで、`main` へ直接プッシュせず `evolve/<YYYY-MM-DD>` ブランチ（同名ブランチが既存なら `-2` 等を付与）を作成してコミットし、`git push -u origin <branch>` でプッシュする。その後 `gh pr create --base main --head <branch> --title "..." --body "..."` で PR を作成する（もし GraphQL が HTTP 403 の場合は REST API `gh api -X POST repos/wata7be4/hibitool/pulls -f title="..." -f body="..." -f head="<branch>" -f base="main"` を使う）。PR が作成されると GitHub Actions が自動で再検証・`main` へスカッシュマージ・GitHub Pages 公開まで完了させる。
 6. もし2回連続で同じエラーが解消できない場合は、無理にプッシュせず原因と状況を簡潔に報告して停止する。
 
 最後に、今日のアクション内容・変更ファイル・検証結果（テスト件数・ビルド・ブラウザ確認）を日本語で簡潔にまとめて報告してください。

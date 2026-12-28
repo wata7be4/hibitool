@@ -26,7 +26,11 @@
    - コンソールエラー **0件**
    - 外部オリジンへの通信 **0件**
 3. **進化ログの同時更新**：`public/evolution-log.json` の先頭に最新エントリを追加し、同じ内容を `EVOLUTION_LOG.md` にも追記する（日付は JST `YYYY-MM-DD`）。
-4. **GitHub 認証確認（プッシュ前）**：クラウド自動実行では `git push` の前に `gh auth status` を実行してプラグイン認証ヘルパーを初期化する（`gh auth setup-git` はプラグイン用ヘルパーを上書きして壊すため実行しない）。
+4. **GitHub 公開フロー（作業ブランチ → PR 自動マージ）**：クラウド自動実行では `main` への直接プッシュがサンドボックスのポリシーで拒否（HTTP 403）されるため、必ず作業ブランチ経由で PR を作成する。
+   - まず `gh auth status` を実行してプラグイン認証ヘルパーを初期化する（`gh auth setup-git` はプラグイン用ヘルパーを上書きして壊すため実行しない）。
+   - `evolve/<YYYY-MM-DD>`（同名ブランチが既存なら `evolve/<YYYY-MM-DD>-2` 等の連番）ブランチを作成してコミットし、`git push -u origin <branch>` でプッシュする。
+   - `gh pr create --base main --head <branch> --title "..." --body "..."` で PR を作成する（GraphQL 書き込みが HTTP 403 の場合は REST API `gh api -X POST repos/wata7be4/hibitool/pulls -f title="..." -f body="..." -f head="<branch>" -f base="main"` にフォールバックする）。
+   - PR を作成すると GitHub Actions（`Auto-Merge Evolution PR` → `Deploy GitHub Pages`）が自動で再検証・`main` へスカッシュマージ・GitHub Pages 公開まで実行する。
 
 ## 4. ご意見スプレッドシート連携運用
 詳細は `docs/FEEDBACK_SPEC.md` を参照（スプレッドシートID: `10DXifr4mEevciesjaew-CuDDwOoPBM5KzNtM8z-6UgM`、タブ名: `responses`）。
