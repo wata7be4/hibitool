@@ -4,6 +4,7 @@ import { ImageResizerTool } from './image-resizer';
 import { PasswordGeneratorTool } from './password-generator';
 import { QrGeneratorTool } from './qr-generator';
 import { TextDiffTool } from './text-diff';
+import { TextMaskerTool } from './text-masker';
 
 export const MAX_MODULES = 12;
 
@@ -31,6 +32,31 @@ export const TOOL_MODULES: readonly ToolModule[] = [
     keywords: ['差分', 'diff', '比較', '文章', 'テキスト', '変更', 'compare', 'merge'],
     highlights: ['行内文字ハイライト', '統合 / 左右表示'],
     component: TextDiffTool,
+  },
+  {
+    id: 'text-masker',
+    name: '個人情報・機密マスキング',
+    shortDescription:
+      'メール・電話番号・クレカ番号・APIキー・任意NGワードをブラウザ内だけで自動検出し、AI共有や社外共有向けに伏せ字化。',
+    category: 'text',
+    addedAt: '2026-12-29',
+    icon: 'text',
+    keywords: [
+      'マスク',
+      '伏せ字',
+      '個人情報',
+      'pii',
+      '機密',
+      '匿名化',
+      'redact',
+      'mask',
+      'メール',
+      '電話',
+      'apiキー',
+      'ai',
+    ],
+    highlights: ['AI共有用連番タグ', '任意ワード対応'],
+    component: TextMaskerTool,
   },
   {
     id: 'image-resizer',
