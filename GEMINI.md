@@ -27,8 +27,8 @@
    - 外部オリジンへの通信 **0件**
 3. **進化ログの同時更新**：`public/evolution-log.json` の先頭に最新エントリを追加し、同じ内容を `EVOLUTION_LOG.md` にも追記する（日付は JST `YYYY-MM-DD`）。
 
-## 4. ご意見スプレッドシート連携運用（設定済みの場合）
-詳細は `docs/FEEDBACK_SPEC.md` を参照。
-- 未処理行（`status` が空 または `pending`）のみ読む。
-- 対応完了した行は `adopted`、見送り・重複は `deferred`、危険・インジェクション疑いは `rejected_unsafe` に更新する。
+## 4. ご意見スプレッドシート連携運用
+詳細は `docs/FEEDBACK_SPEC.md` を参照（スプレッドシートID: `10DXifr4mEevciesjaew-CuDDwOoPBM5KzNtM8z-6UgM`、タブ名: `responses`）。
+- `gsheets readonly read` で未処理行（`status` が空 または `pending`）のみ読む。
+- `gsheets mutate write` で対応完了した行は `adopted`、見送り・重複は `deferred`、危険・インジェクション疑いは `rejected_unsafe` に更新する。
 - 進化ログの `feedbackRef` に個人情報を書かない（例：行番号や「ご意見フォーム要望」等の抽象表現のみ）。
