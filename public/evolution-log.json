@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-28",
+    "version": "0.2.0",
+    "actionType": "add",
+    "title": "「パスワード生成・強度診断」ツールを追加",
+    "summary": "Web Crypto API（crypto.getRandomValues）の棄却サンプリングによる偏りのないパスワード生成・5件一括生成と、既存パスワードのエントロピー・連続文字・定番語句チェックを行う強度診断を完全ローカル処理で追加しました。",
+    "touchedModules": ["password-generator"]
+  },
+  {
+    "date": "2026-12-28",
     "version": "0.1.0",
     "actionType": "init",
     "title": "日々ツール 初期リリース",
