@@ -13,6 +13,7 @@
 - **完全ローカル・送信ゼロ**：同一オリジンの `./evolution-log.json` 読み込み以外のネットワーク通信を禁止。新規ライブラリ追加は極力避け、Web標準APIを優先する。
 - **モダンWeb標準（Modern Web Guidance）**：
   - Vanilla CSS（`@layer` カスケードレイヤー、`light-dark()`、論理プロパティ、コンテナクエリ、`accent-color`）を使う。
+  - モジュール固有の CSS ファイルで `@layer` を使う場合は、Vite バンドル時の順序逆転を防ぐため、ファイル先頭に必ず `@layer reset, tokens, base, layout, components, utilities;` を記述する（`scripts/check-invariants.mjs` で自動検査）。
   - グローバル `*` リセットは書かない。
   - `dangerouslySetInnerHTML` は原則使わない。
   - セマンティック HTML（1画面1つの `<h1>`、`<label>` 紐付け、`<details>/<summary>` 内に見出しを置かない）を守る。

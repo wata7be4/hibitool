@@ -1,3 +1,5 @@
+@layer reset, tokens, base, layout, components, utilities;
+
 @layer components {
   .diff-inputs-grid {
     display: grid;

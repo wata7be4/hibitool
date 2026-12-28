@@ -130,10 +130,39 @@ function checkEvolutionLog() {
   }
 }
 
+function checkCssLayerOrder() {
+  const layerOrderPattern =
+    /^@layer\s+reset\s*,\s*tokens\s*,\s*base\s*,\s*layout\s*,\s*components\s*,\s*utilities\s*;/;
+  const cssFiles = walkFiles(SRC_DIR).filter((file) => file.endsWith('.css'));
+
+  for (const file of cssFiles) {
+    const content = fs.readFileSync(file, 'utf8');
+    if (!/@layer\b/.test(content)) continue;
+    const stripped = content.replace(/^\s*(?:\/\*[\s\S]*?\*\/\s*)*/, '');
+    if (!layerOrderPattern.test(stripped)) {
+      const rel = path.relative(ROOT, file);
+      errors.push(
+        `${rel} uses @layer without declaring "@layer reset, tokens, base, layout, components, utilities;" at the top of the file.`,
+      );
+    }
+  }
+
+  const mainTsxPath = path.join(SRC_DIR, 'main.tsx');
+  if (fs.existsSync(mainTsxPath)) {
+    const mainContent = fs.readFileSync(mainTsxPath, 'utf8');
+    const cssImportIdx = mainContent.indexOf("import './styles/main.css'");
+    const appImportIdx = mainContent.indexOf("import { App } from './App'");
+    if (cssImportIdx === -1 || appImportIdx === -1 || cssImportIdx > appImportIdx) {
+      errors.push("src/main.tsx must import './styles/main.css' before './App'.");
+    }
+  }
+}
+
 checkModules();
 checkIndexHtmlNoExternalAssets();
 checkSourceNoExternalNetwork();
 checkEvolutionLog();
+checkCssLayerOrder();
 
 if (errors.length > 0) {
   console.error('Invariant check failed:');
@@ -143,4 +172,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log('Invariant check passed (modules <= 12, required files, zero external network, valid evolution log).');
+console.log('Invariant check passed (modules <= 12, required files, zero external network, valid evolution log, CSS layer order).');
