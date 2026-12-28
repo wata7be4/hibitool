@@ -901,13 +901,18 @@
       inline-size: auto;
       flex-wrap: nowrap;
     }
+
+    .filter-chips {
+      flex-shrink: 0;
+    }
   }
 
   .filter-chips {
     display: flex;
     flex-wrap: wrap;
     gap: 0.35rem;
-    flex-shrink: 0;
+    max-inline-size: 100%;
+    min-inline-size: 0;
   }
 
   .filter-chip {
