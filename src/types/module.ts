@@ -11,5 +11,9 @@ export interface ToolModule {
   addedAt: string;
   /** Semantic key for inline safe SVG icon rendering */
   icon: 'text' | 'image' | 'qr' | 'wrench';
+  /** Search keywords for command palette & home filter */
+  keywords: readonly string[];
+  /** Crisp feature chips shown on tool cards */
+  highlights: readonly string[];
   component: ComponentType;
 }

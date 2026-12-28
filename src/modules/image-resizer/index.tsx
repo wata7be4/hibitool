@@ -4,6 +4,7 @@ import {
   buildOutputFilename,
   calculateReductionPercent,
   calculateTargetDimensions,
+  createSampleImageFile,
   fitWithinMaxSide,
   formatBytes,
   loadImageDimensions,
@@ -72,6 +73,18 @@ export function ImageResizerTool() {
     } catch (err) {
       setErrorMessage(
         err instanceof Error ? err.message : '画像の読み込みに失敗しました。',
+      );
+    }
+  }
+
+  async function handleTrySampleImage() {
+    setErrorMessage('');
+    try {
+      const sampleFile = await createSampleImageFile();
+      await handleSelectFile(sampleFile);
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error ? err.message : 'サンプル画像の生成に失敗しました。',
       );
     }
   }
@@ -167,6 +180,7 @@ export function ImageResizerTool() {
           type="file"
           accept="image/*"
           className="visually-hidden"
+          aria-label="画像ファイルを選択"
           onChange={(e) => {
             const chosen = e.target.files?.[0] ?? null;
             void handleSelectFile(chosen);
@@ -182,13 +196,22 @@ export function ImageResizerTool() {
             ? `元のサイズ: ${origSize.width} × ${origSize.height} px`
             : 'PNG / JPEG / WebP などの画像ファイルに対応'}
         </p>
-        <button
-          type="button"
-          className="btn btn-sm"
-          onClick={() => inputRef.current?.click()}
-        >
-          ファイルを選択
-        </button>
+        <div className="pill-row">
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={() => inputRef.current?.click()}
+          >
+            ファイルを選択
+          </button>
+          <button
+            type="button"
+            className="btn btn-subtle btn-sm"
+            onClick={() => void handleTrySampleImage()}
+          >
+            サンプル画像を生成して試す
+          </button>
+        </div>
       </div>
 
       {errorMessage && (

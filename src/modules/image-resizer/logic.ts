@@ -176,3 +176,51 @@ export async function resizeImageInBrowser(
     URL.revokeObjectURL(objectUrl);
   }
 }
+
+export async function createSampleImageFile(): Promise<File> {
+  const width = 1600;
+  const height = 1000;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    throw new Error('Canvas 2D コンテキストを初期化できませんでした。');
+  }
+
+  const grad = ctx.createLinearGradient(0, 0, width, height);
+  grad.addColorStop(0, '#0f172a');
+  grad.addColorStop(0.5, '#057a55');
+  grad.addColorStop(1, '#34d399');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, width, height);
+
+  // Soft geometric shapes
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+  ctx.beginPath();
+  ctx.arc(1240, 300, 320, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.22)';
+  ctx.beginPath();
+  ctx.arc(360, 820, 420, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+  ctx.font = 'bold 92px sans-serif';
+  ctx.fillText('hibitool sample', 120, 450);
+
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+  ctx.font = '38px sans-serif';
+  ctx.fillText('1600 × 1000 PNG · Generated locally in your browser', 120, 528);
+
+  const blob = await new Promise<Blob>((resolve, reject) => {
+    canvas.toBlob(
+      (result) => (result ? resolve(result) : reject(new Error('サンプル画像の生成に失敗しました。'))),
+      'image/png',
+    );
+  });
+
+  return new File([blob], 'hibitool-sample.png', { type: 'image/png' });
+}

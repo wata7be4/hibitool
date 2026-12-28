@@ -1,6 +1,11 @@
 import { useId, useMemo, useState } from 'react';
 import { analyzeText } from './logic';
 
+const SAMPLE_TEXT = `ヒビツールへようこそ！🌱
+
+文章や画像はブラウザ内だけで処理されるため、外部サーバーへ送信されません。
+家族の絵文字（👨‍👩‍👧‍👦）も、見た目どおり「1文字」として正確にカウントされます。`;
+
 export function CharCounterTool() {
   const textareaId = useId();
   const limitId = useId();
@@ -22,6 +27,12 @@ export function CharCounterTool() {
     } catch {
       setStatusMessage('コピーに失敗しました。手動で選択してコピーしてください。');
     }
+  }
+
+  function handleLoadSample() {
+    setText(SAMPLE_TEXT);
+    setTargetLimit('120');
+    setStatusMessage('サンプル文章と目標文字数（120文字）を読み込みました。');
   }
 
   function handleClear() {
@@ -65,7 +76,14 @@ export function CharCounterTool() {
           />
         </div>
 
-        <div className="pill-row">
+        <div className="pill-row pill-row-start">
+          <button
+            type="button"
+            className="btn btn-subtle btn-sm"
+            onClick={handleLoadSample}
+          >
+            サンプル文章で試す
+          </button>
           <button
             type="button"
             className="btn btn-sm"

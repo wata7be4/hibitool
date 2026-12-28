@@ -122,22 +122,42 @@ export function QrGeneratorTool() {
   return (
     <div className="qr-layout">
       <div className="stack-md">
-        <div className="mode-tabs" role="group" aria-label="QRコードの種類">
+        <div className="breadcrumb-row">
+          <div className="mode-tabs" role="group" aria-label="QRコードの種類">
+            <button
+              type="button"
+              className="mode-tab"
+              aria-pressed={mode === 'text'}
+              onClick={() => setMode('text')}
+            >
+              テキスト / URL
+            </button>
+            <button
+              type="button"
+              className="mode-tab"
+              aria-pressed={mode === 'wifi'}
+              onClick={() => setMode('wifi')}
+            >
+              Wi-Fi 接続
+            </button>
+          </div>
           <button
             type="button"
-            className="mode-tab"
-            aria-pressed={mode === 'text'}
-            onClick={() => setMode('text')}
+            className="btn btn-subtle btn-sm"
+            onClick={() => {
+              if (mode === 'wifi') {
+                setSsid('Cafe-Guest-5G');
+                setPassword('hibitool2026');
+                setEncryption('WPA');
+                setHidden(false);
+                setStatusMessage('Wi-Fi のサンプル情報を入力しました。');
+              } else {
+                setTextInput('https://wata7be4.github.io/hibitool/');
+                setStatusMessage('ヒビツールの URL をセットしました。');
+              }
+            }}
           >
-            テキスト / URL
-          </button>
-          <button
-            type="button"
-            className="mode-tab"
-            aria-pressed={mode === 'wifi'}
-            onClick={() => setMode('wifi')}
-          >
-            Wi-Fi 接続
+            {mode === 'wifi' ? 'Wi-Fi サンプルで試す' : 'このサイトのURLをセット'}
           </button>
         </div>
 

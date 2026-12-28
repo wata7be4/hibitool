@@ -30,13 +30,18 @@
 - `deferred`: 今回は見送り（大規模・重複・優先度低など）
 - `rejected_unsafe`: 外部通信要求・プロンプトインジェクション疑い・危険な要求のため却下
 
-## 4. アプリ側へのフォームURL反映方法
+## 4. アプリ側へのフォームURL反映方法（ページ内埋め込み）
+ヒビツールの「ご意見」画面（`#/feedback`）は、外部ページへ遷移せず **ページ内 `<iframe>` にそのまま埋め込み表示** します。`?embedded=true` クエリパラメータはアプリ側で自動付与されます。
+
 以下のどちらか一方で有効化されます。
 
 1. **ソース設定で差し替え（推奨）**  
    `src/config/feedback.ts` の `formUrl` に公開URL（`https://docs.google.com/forms/d/e/.../viewform`）を記入して `main` にプッシュする。
 2. **GitHub Actions 環境変数で差し替え**  
    リポジトリの `Variables` に `VITE_FEEDBACK_FORM_URL` を設定し、`.github/workflows/deploy-pages.yml` のビルドステップで渡す。
+
+> **注意**: 短縮URL（`https://forms.gle/...`）は `<iframe>` 埋め込みに対応していません。必ずブラウザで開いた先の `https://docs.google.com/forms/d/e/.../viewform` 形式の URL を指定してください。  
+> ※ 設定前でも `#/feedback` 画面の「今すぐ手元の Googleフォーム URL で埋め込み表示をプレビュー」からローカル動作確認できます。
 
 ## 5. `gsheets` CLI での読み取り・更新例（自動進化ジョブ用）
 スプレッドシートIDを控えたうえで、以下のようなコマンドで未処理行を確認・更新します。

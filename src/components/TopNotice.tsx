@@ -1,60 +1,137 @@
-export function TopNotice() {
+import { useEffect, useState } from 'react';
+import { getNextEvolutionCountdown } from '../utils/evolutionSchedule';
+
+interface TopNoticeProps {
+  moduleCount: number;
+  maxModules: number;
+  externalCount: number;
+  onOpenPrivacy: () => void;
+  onOpenPalette: () => void;
+}
+
+export function TopNotice({
+  moduleCount,
+  maxModules,
+  externalCount,
+  onOpenPrivacy,
+  onOpenPalette,
+}: TopNoticeProps) {
+  const [countdown, setCountdown] = useState(() => getNextEvolutionCountdown());
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setCountdown(getNextEvolutionCountdown());
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
   return (
     <section className="hero-section" aria-labelledby="hero-heading">
-      <div className="hero-copy">
-        <h1 id="hero-heading">毎日少しずつ育つ、完全ローカルの道具箱。</h1>
-        <p className="hero-lead">
-          「ヒビツール」は、登録不要・ブラウザ完結で使える実用ツール集です。入力した文章や画像は端末の中だけで処理され、外部サーバーへ送信されることはありません。
-        </p>
-        <div className="hero-actions">
-          <a href="#/evolution" className="btn">
-            進化ログを見る
-          </a>
-          <a href="#/feedback" className="btn btn-primary">
-            ご意見・機能リクエスト
-          </a>
+      <div className="hero-grid">
+        <div className="hero-copy">
+          <p className="hero-kicker">LOCAL-FIRST · AUTONOMOUS DAILY LAB</p>
+          <h1 id="hero-heading">
+            毎日少しずつ育つ、
+            <br />
+            完全ローカルの道具箱。
+          </h1>
+          <p className="hero-lead">
+            登録不要・インストール不要。文章や画像はすべて端末内だけで処理し、外部サーバーへ送信しません。毎朝 2:00（JST）頃に AI が1アクションずつ改善・進化を続ける実験的ツール集です。
+          </p>
+
+          <div className="hero-actions">
+            <a href="#tools-shelf" className="btn btn-primary">
+              ツールを使う
+            </a>
+            <button type="button" className="btn" onClick={onOpenPalette}>
+              クイック検索 <kbd>⌘K</kbd>
+            </button>
+            <a href="#/feedback" className="btn btn-subtle">
+              ご意見を送る
+            </a>
+          </div>
+
+          <div className="hero-facts" aria-label="ご利用前の3つのご案内">
+            <div className="fact-item">
+              <span className="fact-title">データ送信ゼロ</span>
+              <span className="fact-desc">
+                ツール本体は完全ローカル処理。収集するのはご意見フォーム送信内容のみ。
+              </span>
+            </div>
+            <div className="fact-item">
+              <span className="fact-title">毎朝 02:00 JST 更新</span>
+              <span className="fact-desc">
+                AI がテスト・ビルド・表示検証を経て、1日1件ずつ更新します。
+              </span>
+            </div>
+            <div className="fact-item">
+              <span className="fact-title">実験的サービス</span>
+              <span className="fact-desc">
+                機能や見た目は予告なく変更・整理・削除される可能性があります。
+              </span>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div className="pillars-grid">
-        <article className="pillar-card pillar-privacy">
-          <span className="pillar-label">プライバシー設計</span>
-          <h2 className="pillar-title">ツール本体はデータ送信ゼロ</h2>
-          <p className="pillar-desc">
-            すべての変換・計算はブラウザ内で完結します。収集されるのは、任意で送っていただいたご意見フォームの内容だけです。
-          </p>
-        </article>
+        <aside className="studio-console" aria-label="自動進化とプライバシーの実測ステータス">
+          <div className="console-top">
+            <span>HIBI STUDIO · LIVE STATUS</span>
+            <span className="console-badge">
+              <span className="status-dot" aria-hidden="true" />
+              LOCAL ONLY
+            </span>
+          </div>
 
-        <article className="pillar-card">
-          <span className="pillar-label">自動進化の実験</span>
-          <h2 className="pillar-title">毎日 2:00（JST）頃にAIが更新</h2>
-          <p className="pillar-desc">
-            いただいたご意見や使いやすさの観点から、1日1アクションを目安に小さな改善や新ツールの追加を自動で行います。
-          </p>
-        </article>
+          <div className="console-countdown-block">
+            <span className="console-label">次回の自動進化まで（{countdown.nextRunLabel}）</span>
+            <div className="console-timer" aria-live="off">
+              {countdown.formatted}
+            </div>
+            <span className="console-sub">
+              1日1アクション / 最大5ファイル目安で安全に更新
+            </span>
+          </div>
 
-        <article className="pillar-card pillar-notice">
-          <span className="pillar-label">ご利用前のご注意</span>
-          <h2 className="pillar-title">予告なく変更・削除される可能性</h2>
-          <p className="pillar-desc">
-            実験的なサービスのため、機能・仕様・見た目は予告なく変更されたり、古いツールが整理・削除されることがあります。
-          </p>
-        </article>
+          <div className="console-meter">
+            <div className="console-meter-row">
+              <span>モジュール稼働スロット</span>
+              <span className="font-mono tabular-nums">
+                {moduleCount} / {maxModules}
+              </span>
+            </div>
+            <div
+              className="slot-bar"
+              role="img"
+              aria-label={`最大${maxModules}個中${moduleCount}個のツールが稼働中`}
+            >
+              {Array.from({ length: maxModules }, (_, index) => (
+                <span
+                  key={index}
+                  className={`slot-cell ${index < moduleCount ? 'is-filled' : ''}`}
+                />
+              ))}
+            </div>
+          </div>
+
+          <button type="button" className="console-audit-btn" onClick={onOpenPrivacy}>
+            <span>ブラウザ実測・外部通信</span>
+            <span className="console-audit-count">{externalCount} 件 →</span>
+          </button>
+        </aside>
       </div>
 
       <details className="disclosure">
-        <summary>プライバシーと自動進化のルールを詳しく見る</summary>
+        <summary>プライバシー設計と自動進化ガードレールを詳しく見る</summary>
         <div className="disclosure-body">
-          <p>
-            ヒビツールが安心して使い続けられるように、自動更新には以下のガードレールを設けています。
-          </p>
           <ul className="rule-list">
-            <li>ツールモジュールの登録上限は 12 個までとし、増えすぎた場合は利用頻度や重複を踏まえて整理します。</li>
-            <li>新しく追加したツールは、追加後 3 日間は削除しません。</li>
-            <li>外部サーバーへの通信処理（API 呼び出し・解析スクリプト・外部フォント）は CI の自動チェックで禁止しています。</li>
-            <li>ご意見フォームの内容は信頼されないデータとして扱い、安全な機能要望のみを抽出して反映します。</li>
-            <li>すべての更新はテスト・ビルド・表示確認を通過したうえで、進化ログに記録して公開します。</li>
+            <li>モジュール上限は {maxModules} 個。上限に達した場合は重複や利用状況を踏まえて整理します。</li>
+            <li>新しく追加したツールは、追加日から 3 日間は削除しません。</li>
+            <li>外部 API・解析タグ・外部フォント・CDN の混入は CI（<code>scripts/check-invariants.mjs</code>）で自動ブロックします。</li>
+            <li>ご意見フォームの内容は常に信頼されないデータとして扱い、安全な機能要望のみを抽出します。</li>
           </ul>
+          <p>
+            過去の変更履歴は <a href="#/evolution">進化ログ</a> からいつでも確認できます。
+          </p>
         </div>
       </details>
     </section>
