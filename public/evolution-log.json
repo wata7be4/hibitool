@@ -1,0 +1,10 @@
+[
+  {
+    "date": "2026-12-28",
+    "version": "0.1.0",
+    "actionType": "init",
+    "title": "ヒビツール 初期リリース",
+    "summary": "登録不要・完全ブラウザ完結（サーバー送信ゼロ）のコア枠、毎朝2:00（JST）自動更新の案内、進化ログ画面、ご意見フォーム導線、および初期ツール3種（文字数・行数カウント、画像リサイズ・形式変換、QRコード生成）を公開しました。",
+    "touchedModules": ["char-counter", "image-resizer", "qr-generator"]
+  }
+]

@@ -1,0 +1,146 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = process.cwd();
+const SRC_DIR = path.join(ROOT, 'src');
+const MODULES_DIR = path.join(SRC_DIR, 'modules');
+const INDEX_HTML = path.join(ROOT, 'index.html');
+const EVOLUTION_LOG = path.join(ROOT, 'public', 'evolution-log.json');
+
+const MAX_MODULES = 12;
+const REQUIRED_MODULE_FILES = ['index.tsx', 'logic.ts', 'logic.test.ts'];
+const VALID_ACTION_TYPES = new Set(['init', 'add', 'improve', 'fix', 'remove']);
+
+const errors = [];
+
+function walkFiles(dir) {
+  const results = [];
+  if (!fs.existsSync(dir)) return results;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...walkFiles(full));
+    } else if (entry.isFile()) {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
+function checkModules() {
+  if (!fs.existsSync(MODULES_DIR)) {
+    errors.push('src/modules directory is missing.');
+    return;
+  }
+
+  const dirs = fs
+    .readdirSync(MODULES_DIR, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name);
+
+  if (dirs.length > MAX_MODULES) {
+    errors.push(`Module count (${dirs.length}) exceeds MAX_MODULES (${MAX_MODULES}).`);
+  }
+
+  for (const modName of dirs) {
+    const modPath = path.join(MODULES_DIR, modName);
+    for (const file of REQUIRED_MODULE_FILES) {
+      if (!fs.existsSync(path.join(modPath, file))) {
+        errors.push(`Module "${modName}" is missing required file: ${file}`);
+      }
+    }
+  }
+}
+
+function checkIndexHtmlNoExternalAssets() {
+  if (!fs.existsSync(INDEX_HTML)) {
+    errors.push('index.html is missing.');
+    return;
+  }
+  const html = fs.readFileSync(INDEX_HTML, 'utf8');
+  const tagPattern = /<(?:script|link|img)\b[^>]*\b(?:src|href)\s*=\s*["'](https?:\/\/[^"']+)["']/gi;
+  let match;
+  while ((match = tagPattern.exec(html)) !== null) {
+    errors.push(`index.html references external URL: ${match[1]}`);
+  }
+}
+
+function checkSourceNoExternalNetwork() {
+  const forbiddenPatterns = [
+    { regex: /\bfetch\s*\(\s*['"`]https?:\/\//i, label: 'external fetch()' },
+    { regex: /\bXMLHttpRequest\b/, label: 'XMLHttpRequest' },
+    { regex: /\bWebSocket\b/, label: 'WebSocket' },
+    { regex: /\bnavigator\.sendBeacon\b/, label: 'navigator.sendBeacon' },
+    { regex: /\bEventSource\b/, label: 'EventSource' },
+  ];
+
+  const files = walkFiles(SRC_DIR).filter(
+    (file) => /\.(ts|tsx|js|jsx|mjs)$/.test(file) && !file.endsWith('.test.ts'),
+  );
+
+  for (const file of files) {
+    const content = fs.readFileSync(file, 'utf8');
+    const rel = path.relative(ROOT, file);
+    for (const { regex, label } of forbiddenPatterns) {
+      if (regex.test(content)) {
+        errors.push(`Forbidden network API (${label}) detected in ${rel}`);
+      }
+    }
+  }
+}
+
+function checkEvolutionLog() {
+  if (!fs.existsSync(EVOLUTION_LOG)) {
+    errors.push('public/evolution-log.json is missing.');
+    return;
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(fs.readFileSync(EVOLUTION_LOG, 'utf8'));
+  } catch (err) {
+    errors.push(`public/evolution-log.json is invalid JSON: ${err.message}`);
+    return;
+  }
+
+  if (!Array.isArray(parsed) || parsed.length === 0) {
+    errors.push('public/evolution-log.json must be a non-empty JSON array.');
+    return;
+  }
+
+  const requiredFields = ['date', 'version', 'actionType', 'title', 'summary', 'touchedModules'];
+  for (const [idx, entry] of parsed.entries()) {
+    if (typeof entry !== 'object' || entry === null) {
+      errors.push(`evolution-log.json[${idx}] must be an object.`);
+      continue;
+    }
+    for (const field of requiredFields) {
+      if (!(field in entry)) {
+        errors.push(`evolution-log.json[${idx}] is missing field "${field}".`);
+      }
+    }
+    if (!VALID_ACTION_TYPES.has(entry.actionType)) {
+      errors.push(
+        `evolution-log.json[${idx}] has invalid actionType "${entry.actionType}".`,
+      );
+    }
+    if (!Array.isArray(entry.touchedModules)) {
+      errors.push(`evolution-log.json[${idx}].touchedModules must be an array.`);
+    }
+  }
+}
+
+checkModules();
+checkIndexHtmlNoExternalAssets();
+checkSourceNoExternalNetwork();
+checkEvolutionLog();
+
+if (errors.length > 0) {
+  console.error('Invariant check failed:');
+  for (const err of errors) {
+    console.error(`  - ${err}`);
+  }
+  process.exit(1);
+}
+
+console.log('Invariant check passed (modules <= 12, required files, zero external network, valid evolution log).');
