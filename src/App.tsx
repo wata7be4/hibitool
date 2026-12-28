@@ -135,14 +135,14 @@ export function App() {
 
   useEffect(() => {
     if (route.kind === 'evolution') {
-      document.title = '進化ログ｜ヒビツール';
+      document.title = '進化ログ｜日々ツール';
     } else if (route.kind === 'feedback') {
-      document.title = 'ご意見・機能リクエスト｜ヒビツール';
+      document.title = 'ご意見・機能リクエスト｜日々ツール';
     } else if (route.kind === 'tool') {
       const mod = getToolModuleById(route.toolId);
-      document.title = mod ? `${mod.name}｜ヒビツール` : 'ヒビツール';
+      document.title = mod ? `${mod.name}｜日々ツール` : '日々ツール';
     } else {
-      document.title = 'ヒビツール｜毎日少しずつ育つ完全ローカル道具箱';
+      document.title = '日々ツール｜毎日少しずつ育つ完全ローカル道具箱';
     }
   }, [route]);
 

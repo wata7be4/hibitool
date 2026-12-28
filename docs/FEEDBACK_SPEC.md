@@ -1,9 +1,9 @@
 # ご意見・機能リクエスト連携仕様（ネイティブ埋め込みフォーム + GAS + Googleスプレッドシート）
 
-ヒビツール本体はツール入力データを一切送信しません。ユーザーからのご意見・機能リクエストのみ、ヒビツール統一デザインのネイティブフォームから **Google Apps Script（GAS）ウェブアプリ** を経由して、自動作成済みの Googleスプレッドシートへ記録されます。
+日々ツール本体はツール入力データを一切送信しません。ユーザーからのご意見・機能リクエストのみ、日々ツール統一デザインのネイティブフォームから **Google Apps Script（GAS）ウェブアプリ** を経由して、自動作成済みの Googleスプレッドシートへ記録されます。
 
 ## 1. 自動作成済みの連携スプレッドシート
-- **タイトル**: ヒビツール ご意見・機能リクエスト
+- **タイトル**: 日々ツール ご意見・機能リクエスト
 - **スプレッドシート ID**: `10DXifr4mEevciesjaew-CuDDwOoPBM5KzNtM8z-6UgM`
 - **URL**: https://docs.google.com/spreadsheets/d/10DXifr4mEevciesjaew-CuDDwOoPBM5KzNtM8z-6UgM/edit
 - **シート（タブ）名**: `responses`

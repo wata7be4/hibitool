@@ -1,15 +1,15 @@
 /**
- * ヒビツール ご意見・機能リクエスト受信 Webアプリ（Google Apps Script）
+ * 日々ツール ご意見・機能リクエスト受信 Webアプリ（Google Apps Script）
  *
  * 使い方（約30秒・ID書き換え不要）:
- * 1. スプレッドシート「ヒビツール ご意見・機能リクエスト」を開く
+ * 1. スプレッドシート「日々ツール ご意見・機能リクエスト」を開く
  * 2. 上部メニュー「拡張機能」→「Apps Script」を開く
  * 3. 既存のコードをすべて削除し、このファイルの内容を貼り付けて保存（Ctrl+S / ⌘S）
  * 4. 右上「デプロイ」→「新しいデプロイ」→ 種類の歯車アイコン「ウェブアプリ」を選択
  *    - 実行するユーザー: 自分
  *    - アクセスできるユーザー: 全員
  * 5. 「デプロイ」を押し、表示された https://script.google.com/macros/s/.../exec URL を
- *    ヒビツールの src/config/feedback.ts の gasEndpointUrl に設定する
+ *    日々ツールの src/config/feedback.ts の gasEndpointUrl に設定する
  */
 
 const SHEET_NAME = 'responses';

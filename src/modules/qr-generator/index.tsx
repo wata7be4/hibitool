@@ -153,7 +153,7 @@ export function QrGeneratorTool() {
                 setStatusMessage('Wi-Fi のサンプル情報を入力しました。');
               } else {
                 setTextInput('https://wata7be4.github.io/hibitool/');
-                setStatusMessage('ヒビツールの URL をセットしました。');
+                setStatusMessage('日々ツールの URL をセットしました。');
               }
             }}
           >

@@ -1,7 +1,7 @@
 import { useId, useMemo, useState } from 'react';
 import { analyzeText } from './logic';
 
-const SAMPLE_TEXT = `ヒビツールへようこそ！🌱
+const SAMPLE_TEXT = `日々ツールへようこそ！🌱
 
 文章や画像はブラウザ内だけで処理されるため、外部サーバーへ送信されません。
 家族の絵文字（👨‍👩‍👧‍👦）も、見た目どおり「1文字」として正確にカウントされます。`;

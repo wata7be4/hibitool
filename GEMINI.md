@@ -1,4 +1,4 @@
-# GEMINI.md — ヒビツール 開発ルール
+# GEMINI.md — 日々ツール 開発ルール
 
 ## 1. ディレクトリ責務の分離
 - **コア枠（変更最小限）**: `index.html`, `src/App.tsx`, `src/components/*`, `src/config/*`, `src/styles/main.css`

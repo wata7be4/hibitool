@@ -3,7 +3,7 @@ export function Footer() {
     <footer className="site-footer">
       <div className="container footer-inner">
         <p>
-          ヒビツール — 登録不要・完全ブラウザ完結（ツール本体のデータ送信ゼロ）の実験的プライバシー道具箱
+          日々ツール — 登録不要・完全ブラウザ完結（ツール本体のデータ送信ゼロ）の実験的プライバシー道具箱
         </p>
         <p>
           <a

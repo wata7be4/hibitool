@@ -15,7 +15,8 @@ export const FEEDBACK_CONFIG = {
    * 例: https://script.google.com/macros/s/AKfycb.../exec
    * ビルド時環境変数 VITE_FEEDBACK_GAS_URL が指定されていればそちらを優先します。
    */
-  gasEndpointUrl: '',
+  gasEndpointUrl:
+    'https://script.google.com/macros/s/AKfycbyKp-U4y9Ysv3zTuytlfne7UtxXk3hBDFdWDxgsG4np_x9msdMz-fgkVKa55R5IaMaBGA/exec',
   /** 自動作成済みの連携スプレッドシートID（クライアントからは直接アクセスしません） */
   spreadsheetId: '10DXifr4mEevciesjaew-CuDDwOoPBM5KzNtM8z-6UgM',
   spreadsheetNote:

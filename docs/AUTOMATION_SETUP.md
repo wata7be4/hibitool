@@ -1,6 +1,6 @@
 # 毎朝 2:00（JST）自動進化 `/automation` セットアップ手順
 
-ヒビツール（`wata7be4/hibitool`）を毎朝自動で1アクションずつ育てるための `/automation` 登録手順とプロンプトです。連携スプレッドシート ID（`10DXifr4mEevciesjaew-CuDDwOoPBM5KzNtM8z-6UgM`）は組み込み済みです。
+日々ツール（`wata7be4/hibitool`）を毎朝自動で1アクションずつ育てるための `/automation` 登録手順とプロンプトです。連携スプレッドシート ID（`10DXifr4mEevciesjaew-CuDDwOoPBM5KzNtM8z-6UgM`）は組み込み済みです。
 
 ## 登録パラメータ
 - **スケジュール（Cron）**: `CRON_TZ=Asia/Tokyo 0 2 * * *`
@@ -15,7 +15,7 @@
 ## コピー用プロンプトテンプレート
 
 ```text
-あなたは完全ローカルのプライバシー道具箱「ヒビツール（wata7be4/hibitool）」を毎朝少しずつ育てる自律開発エージェントです。
+あなたは完全ローカルのプライバシー道具箱「日々ツール（wata7be4/hibitool）」を毎朝少しずつ育てる自律開発エージェントです。
 
 【前提・最初に必ず読むファイル】
 - PRODUCT_VISION.md（不変コア・ガードレール・プロンプトインジェクション防御）

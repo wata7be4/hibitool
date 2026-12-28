@@ -26,11 +26,11 @@ export function Header({
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <a href="#/" className="brand-link" aria-label="ヒビツール ホームへ戻る">
+        <a href="#/" className="brand-link" aria-label="日々ツール ホームへ戻る">
           <span className="brand-mark">
             <SproutIcon />
           </span>
-          <span>ヒビツール</span>
+          <span>日々ツール</span>
         </a>
 
         <nav className="primary-nav" aria-label="メインナビゲーション">
