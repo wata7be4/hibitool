@@ -212,12 +212,29 @@ function checkPwaManifest() {
   }
 }
 
+function checkOgpMetadata() {
+  const ogpPath = path.join(ROOT, 'public', 'ogp.png');
+  if (!fs.existsSync(ogpPath)) {
+    errors.push('public/ogp.png is missing.');
+  }
+  if (fs.existsSync(INDEX_HTML)) {
+    const html = fs.readFileSync(INDEX_HTML, 'utf8');
+    if (!/<meta\b[^>]*property=["']og:image["'][^>]*content=["']https:\/\/wata7be4\.github\.io\/hibitool\/ogp\.png["']/i.test(html)) {
+      errors.push('index.html is missing og:image pointing to https://wata7be4.github.io/hibitool/ogp.png.');
+    }
+    if (!/<meta\b[^>]*name=["']twitter:card["'][^>]*content=["']summary_large_image["']/i.test(html)) {
+      errors.push('index.html is missing twitter:card="summary_large_image".');
+    }
+  }
+}
+
 checkModules();
 checkIndexHtmlNoExternalAssets();
 checkSourceNoExternalNetwork();
 checkEvolutionLog();
 checkCssLayerOrder();
 checkPwaManifest();
+checkOgpMetadata();
 
 if (errors.length > 0) {
   console.error('Invariant check failed:');
@@ -227,4 +244,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log('Invariant check passed (modules <= 12, required files, zero external network, valid evolution log, CSS layer order, PWA manifest).');
+console.log('Invariant check passed (modules <= 12, required files, zero external network, valid evolution log, CSS layer order, PWA manifest, OGP metadata).');
