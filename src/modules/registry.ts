@@ -1,6 +1,7 @@
 import type { ToolModule } from '../types/module';
 import { CharCounterTool } from './char-counter';
 import { ImageResizerTool } from './image-resizer';
+import { OshiCalendarTool } from './oshi-calendar';
 import { PasswordGeneratorTool } from './password-generator';
 import { QrGeneratorTool } from './qr-generator';
 import { TextDiffTool } from './text-diff';
@@ -111,6 +112,32 @@ export const TOOL_MODULES: readonly ToolModule[] = [
     keywords: ['パスワード', '生成', '強度', 'セキュリティ', '乱数', 'crypto', 'password'],
     highlights: ['CSPRNG端末内生成', '強度・弱点診断'],
     component: PasswordGeneratorTool,
+  },
+  {
+    id: 'oshi-calendar',
+    name: '推し活情報カレンダー',
+    shortDescription:
+      '複数の推しのTV・ラジオ・雑誌・ライブ・チケット締切を端末内だけで管理。公式文面からの自動まとめや.ics通知出力に対応。',
+    category: 'utility',
+    addedAt: '2026-12-30',
+    icon: 'wrench',
+    keywords: [
+      '推し活',
+      'カレンダー',
+      '予定',
+      'ライブ',
+      'チケット',
+      '締切',
+      'テレビ',
+      'ラジオ',
+      '雑誌',
+      'ics',
+      '通知',
+      'oshi',
+      'calendar',
+    ],
+    highlights: ['公式文面の自動まとめ', 'リマインド / .ics出力'],
+    component: OshiCalendarTool,
   },
 ];
 
