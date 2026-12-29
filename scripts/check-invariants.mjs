@@ -219,7 +219,7 @@ function checkOgpMetadata() {
   }
   if (fs.existsSync(INDEX_HTML)) {
     const html = fs.readFileSync(INDEX_HTML, 'utf8');
-    if (!/<meta\b[^>]*property=["']og:image["'][^>]*content=["']https:\/\/wata7be4\.github\.io\/hibitool\/ogp\.png["']/i.test(html)) {
+    if (!/<meta\b[^>]*property=["']og:image["'][^>]*content=["']https:\/\/wata7be4\.github\.io\/hibitool\/ogp\.png(?:\?[^"']*)?["']/i.test(html)) {
       errors.push('index.html is missing og:image pointing to https://wata7be4.github.io/hibitool/ogp.png.');
     }
     if (!/<meta\b[^>]*name=["']twitter:card["'][^>]*content=["']summary_large_image["']/i.test(html)) {
