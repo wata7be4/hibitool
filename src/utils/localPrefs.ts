@@ -44,10 +44,18 @@ export function getEffectiveColorScheme(): ResolvedColorScheme {
   return getStoredColorScheme() ?? getSystemColorScheme();
 }
 
+const THEME_COLOR_LIGHT = '#f6f7f9';
+const THEME_COLOR_DARK = '#0b0e11';
+
 export function applyColorSchemeMeta(override: ResolvedColorScheme | null): void {
   const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
   if (meta) {
     meta.content = override ?? 'light dark';
+  }
+  const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (themeMeta) {
+    const resolved = override ?? getSystemColorScheme();
+    themeMeta.content = resolved === 'dark' ? THEME_COLOR_DARK : THEME_COLOR_LIGHT;
   }
 }
 

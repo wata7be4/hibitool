@@ -158,11 +158,66 @@ function checkCssLayerOrder() {
   }
 }
 
+function checkPwaManifest() {
+  const publicDir = path.join(ROOT, 'public');
+  const manifestPath = path.join(publicDir, 'manifest.webmanifest');
+  if (!fs.existsSync(manifestPath)) {
+    errors.push('public/manifest.webmanifest is missing.');
+  } else {
+    let manifest;
+    try {
+      manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    } catch (err) {
+      errors.push(`public/manifest.webmanifest is invalid JSON: ${err.message}`);
+    }
+    if (manifest && typeof manifest === 'object') {
+      for (const field of ['name', 'short_name', 'start_url']) {
+        if (!manifest[field] || typeof manifest[field] !== 'string') {
+          errors.push(`public/manifest.webmanifest is missing required string field "${field}".`);
+        }
+      }
+      if (manifest.display !== 'standalone') {
+        errors.push(`public/manifest.webmanifest display must be "standalone" (got "${manifest.display}").`);
+      }
+      if (!Array.isArray(manifest.icons) || manifest.icons.length === 0) {
+        errors.push('public/manifest.webmanifest must declare at least one icon.');
+      } else {
+        for (const icon of manifest.icons) {
+          if (typeof icon?.src === 'string' && icon.src.startsWith('./')) {
+            const rel = icon.src.slice(2);
+            if (!fs.existsSync(path.join(publicDir, rel))) {
+              errors.push(`public/manifest.webmanifest references missing icon file: public/${rel}`);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  if (fs.existsSync(INDEX_HTML)) {
+    const html = fs.readFileSync(INDEX_HTML, 'utf8');
+    if (!/<link\b[^>]*\brel\s*=\s*["']manifest["']/i.test(html)) {
+      errors.push('index.html is missing <link rel="manifest" ...>.');
+    }
+  }
+
+  const swPath = path.join(publicDir, 'sw.js');
+  if (!fs.existsSync(swPath)) {
+    errors.push('public/sw.js is missing.');
+  } else {
+    const swContent = fs.readFileSync(swPath, 'utf8');
+    if (/https?:\/\//i.test(swContent)) {
+      errors.push('public/sw.js must not reference external http(s) URLs.');
+    }
+  }
+}
+
 checkModules();
 checkIndexHtmlNoExternalAssets();
 checkSourceNoExternalNetwork();
 checkEvolutionLog();
 checkCssLayerOrder();
+checkPwaManifest();
 
 if (errors.length > 0) {
   console.error('Invariant check failed:');
@@ -172,4 +227,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log('Invariant check passed (modules <= 12, required files, zero external network, valid evolution log, CSS layer order).');
+console.log('Invariant check passed (modules <= 12, required files, zero external network, valid evolution log, CSS layer order, PWA manifest).');

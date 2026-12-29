@@ -125,11 +125,21 @@ export function App() {
         setPinnedIds(loadPinnedToolIds());
       }
     };
+    applyColorSchemeMeta(getStoredColorScheme());
+    const colorSchemeMedia =
+      typeof window.matchMedia === 'function'
+        ? window.matchMedia('(prefers-color-scheme: dark)')
+        : null;
+    const onSchemeChange = () => {
+      applyColorSchemeMeta(getStoredColorScheme());
+    };
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('storage', onStorage);
+    colorSchemeMedia?.addEventListener('change', onSchemeChange);
     return () => {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('storage', onStorage);
+      colorSchemeMedia?.removeEventListener('change', onSchemeChange);
     };
   }, []);
 
