@@ -1,0 +1,449 @@
+@layer reset, tokens, base, layout, components, utilities;
+
+@layer components {
+  /* Curated accessible oshi accent colors (light/dark aware) */
+  .oshi-tone-rose {
+    --oshi-color: light-dark(#be123c, #fb7185);
+    --oshi-soft: color-mix(in oklab, var(--oshi-color) 13%, var(--color-surface));
+    --oshi-border: color-mix(in oklab, var(--oshi-color) 32%, transparent);
+  }
+
+  .oshi-tone-blue {
+    --oshi-color: light-dark(#1d4ed8, #60a5fa);
+    --oshi-soft: color-mix(in oklab, var(--oshi-color) 13%, var(--color-surface));
+    --oshi-border: color-mix(in oklab, var(--oshi-color) 32%, transparent);
+  }
+
+  .oshi-tone-purple {
+    --oshi-color: light-dark(#6d28d9, #c084fc);
+    --oshi-soft: color-mix(in oklab, var(--oshi-color) 13%, var(--color-surface));
+    --oshi-border: color-mix(in oklab, var(--oshi-color) 32%, transparent);
+  }
+
+  .oshi-tone-amber {
+    --oshi-color: light-dark(#b45309, #fbbf24);
+    --oshi-soft: color-mix(in oklab, var(--oshi-color) 14%, var(--color-surface));
+    --oshi-border: color-mix(in oklab, var(--oshi-color) 34%, transparent);
+  }
+
+  .oshi-tone-emerald {
+    --oshi-color: light-dark(#047857, #34d399);
+    --oshi-soft: color-mix(in oklab, var(--oshi-color) 13%, var(--color-surface));
+    --oshi-border: color-mix(in oklab, var(--oshi-color) 32%, transparent);
+  }
+
+  .oshi-tone-teal {
+    --oshi-color: light-dark(#0f766e, #2dd4bf);
+    --oshi-soft: color-mix(in oklab, var(--oshi-color) 13%, var(--color-surface));
+    --oshi-border: color-mix(in oklab, var(--oshi-color) 32%, transparent);
+  }
+
+  /* Reminder banner */
+  .oshi-reminder-box {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--color-warn-soft);
+    border: 1px solid var(--color-warn-border);
+    color: var(--color-ink);
+  }
+
+  .oshi-reminder-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .oshi-reminder-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--color-warn);
+  }
+
+  .oshi-reminder-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .oshi-reminder-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.84rem;
+  }
+
+  /* Oshi profile bar */
+  .oshi-roster-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+  }
+
+  .oshi-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .oshi-profile-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding-inline: 0.65rem;
+    padding-block: 0.3rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--oshi-border, var(--color-border));
+    background-color: var(--oshi-soft, var(--color-surface));
+    color: var(--color-ink);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    max-inline-size: 100%;
+  }
+
+  .oshi-profile-chip[aria-pressed='true'] {
+    outline: 2px solid var(--oshi-color, var(--color-accent));
+    outline-offset: 1px;
+  }
+
+  .oshi-dot {
+    inline-size: 0.58rem;
+    block-size: 0.58rem;
+    border-radius: 50%;
+    background-color: var(--oshi-color, var(--color-accent));
+    flex-shrink: 0;
+  }
+
+  .oshi-add-oshi-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-2);
+  }
+
+  /* Color selector swatches */
+  .oshi-swatch-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .oshi-swatch-btn {
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    background-color: var(--oshi-color);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .oshi-swatch-btn[aria-pressed='true'] {
+    border-color: var(--color-ink);
+    transform: scale(1.06);
+  }
+
+  /* Calendar header & grid */
+  .oshi-cal-shell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .oshi-cal-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .oshi-cal-month-title {
+    font-size: 1.05rem;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .oshi-cal-weekdays,
+  .oshi-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.25rem;
+  }
+
+  .oshi-cal-weekday {
+    text-align: center;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--color-ink-muted);
+    padding-block: 0.2rem;
+  }
+
+  .oshi-cal-weekday.is-sun {
+    color: var(--color-danger);
+  }
+
+  .oshi-cal-weekday.is-sat {
+    color: var(--color-cat-text);
+  }
+
+  .oshi-cal-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.2rem;
+    min-inline-size: 0;
+    min-block-size: 3.3rem;
+    padding: 0.28rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+    text-align: start;
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  @container (min-width: 42rem) {
+    .oshi-cal-cell {
+      min-block-size: 5.2rem;
+      padding: 0.35rem;
+    }
+  }
+
+  .oshi-cal-cell:hover {
+    border-color: var(--color-border-strong);
+    background-color: var(--color-surface-hover);
+  }
+
+  .oshi-cal-cell.is-outside {
+    opacity: 0.45;
+  }
+
+  .oshi-cal-cell.is-today {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent-soft);
+  }
+
+  .oshi-cal-cell[aria-pressed='true'] {
+    outline: 2px solid var(--color-ink);
+    outline-offset: -1px;
+  }
+
+  .oshi-cal-day-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.15rem;
+  }
+
+  .oshi-cal-day-num {
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+
+  .oshi-cal-dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.18rem;
+    align-items: center;
+  }
+
+  .oshi-cal-mini-titles {
+    display: none;
+  }
+
+  @container (min-width: 42rem) {
+    .oshi-cal-mini-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-inline-size: 0;
+    }
+
+    .oshi-cal-mini-pill {
+      display: block;
+      font-size: 0.68rem;
+      line-height: 1.25;
+      padding-inline: 0.25rem;
+      padding-block: 0.05rem;
+      border-radius: 0.22rem;
+      background-color: var(--oshi-soft, var(--color-surface-subtle));
+      color: var(--color-ink);
+      border-inline-start: 2px solid var(--oshi-color, var(--color-accent));
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .oshi-cal-mini-pill.is-done {
+      opacity: 0.55;
+      text-decoration: line-through;
+    }
+  }
+
+  .oshi-cal-more {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--color-ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Schedule cards */
+  .oshi-schedule-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .oshi-schedule-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    border-inline-start: 4px solid var(--oshi-color, var(--color-accent));
+    background-color: var(--color-bg);
+  }
+
+  .oshi-schedule-card.is-completed {
+    opacity: 0.65;
+  }
+
+  .oshi-schedule-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .oshi-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .oshi-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    padding-inline: 0.5rem;
+    padding-block: 0.12rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.72rem;
+    font-weight: 700;
+    background-color: var(--color-surface-subtle);
+    color: var(--color-ink-muted);
+    border: 1px solid var(--color-border);
+  }
+
+  .oshi-badge-oshi {
+    background-color: var(--oshi-soft);
+    color: var(--oshi-color);
+    border-color: var(--oshi-border);
+  }
+
+  .oshi-badge-danger {
+    background-color: var(--color-danger-soft);
+    color: var(--color-danger);
+    border-color: var(--color-danger-border);
+  }
+
+  .oshi-badge-warn {
+    background-color: var(--color-warn-soft);
+    color: var(--color-warn);
+    border-color: var(--color-warn-border);
+  }
+
+  .oshi-badge-accent {
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent);
+    border-color: var(--color-accent-border);
+  }
+
+  .oshi-schedule-title {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    overflow-wrap: anywhere;
+  }
+
+  .oshi-schedule-card.is-completed .oshi-schedule-title {
+    text-decoration: line-through;
+  }
+
+  .oshi-schedule-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    font-size: 0.8rem;
+    color: var(--color-ink-muted);
+  }
+
+  .oshi-schedule-memo {
+    font-size: 0.82rem;
+    color: var(--color-ink-muted);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  /* Announcement parser preview */
+  .oshi-draft-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+  }
+
+  .oshi-entry-panels {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  @container (min-width: 48rem) {
+    .oshi-entry-panels {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+
+  .oshi-box {
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-inline-size: 0;
+  }
+
+  .oshi-box-title {
+    font-size: 0.96rem;
+    font-weight: 750;
+    color: var(--color-ink);
+  }
+}
