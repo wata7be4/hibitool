@@ -112,6 +112,77 @@ export function FeedbackView() {
         </p>
       </div>
 
+      <section className="capability-guide" aria-labelledby="capability-guide-heading">
+        <div className="capability-guide-header">
+          <h2 id="capability-guide-heading" className="capability-guide-title">
+            リクエスト前の目安：日々ツールでできること／できないこと
+          </h2>
+          <p className="text-sm text-muted">
+            完全ローカル・登録不要・無料運用のため、ブラウザの中だけで完結する機能のみ対応しています。
+          </p>
+        </div>
+
+        <div className="capability-grid">
+          <div className="capability-card is-can">
+            <div className="capability-card-head">
+              <span className="capability-badge is-can">
+                <span aria-hidden="true">✓</span> できること
+              </span>
+              <span className="capability-sub">ブラウザ内で完結するツール</span>
+            </div>
+            <ul className="capability-list">
+              <li>
+                <strong>文章・テキストの加工や整形</strong>
+                <span>JSON / CSV 整形、正規表現テスト、重複行削除、文字数・差分チェック など</span>
+              </li>
+              <li>
+                <strong>画像・ファイルの端末内変換</strong>
+                <span>リサイズ、圧縮、形式変換、トリミング、QR コード生成、予定ファイル（.ics）書き出し など</span>
+              </li>
+              <li>
+                <strong>計算・生成・チェック系</strong>
+                <span>パスワード生成、日時・単位・割り勘計算、カラーコードやコントラスト確認 など</span>
+              </li>
+              <li>
+                <strong>端末内保存・既存ツールの改善</strong>
+                <span>ピン留めや設定のブラウザ保存、使いやすさの向上や不具合修正</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="capability-card is-cannot">
+            <div className="capability-card-head">
+              <span className="capability-badge is-cannot">
+                <span aria-hidden="true">×</span> できないこと
+              </span>
+              <span className="capability-sub">外部通信・サーバー・有料 API が必要</span>
+            </div>
+            <ul className="capability-list">
+              <li>
+                <strong>ネット上の最新情報の自動取得</strong>
+                <span>リアルタイムの天気・株価・為替・ニュース検索、他サイトや URL の中身取得（外部通信ゼロ方針のため）</span>
+              </li>
+              <li>
+                <strong>生成 AI による要約・翻訳・チャット</strong>
+                <span>Gemini 等の AI API を組み込む機能（API 課金や外部データ送信が発生するため）</span>
+              </li>
+              <li>
+                <strong>アカウント・クラウド同期・共有</strong>
+                <span>ログイン、複数端末間のデータ同期、掲示板や他ユーザーとのデータ共有（サーバーを持たないため）</span>
+              </li>
+              <li>
+                <strong>規約・セキュリティ上リスクのある処理</strong>
+                <span>動画サイトからのダウンロード、ログイン突破、外部への自動投稿や危険なコード実行</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <p className="capability-note">
+          ※ 祝日や単位表のように変化の少ないデータをアプリ内に同梱する形なら対応できる場合があります。迷ったときはまずお気軽に送ってみてください。
+        </p>
+      </section>
+
       <article className="info-card">
         <p className="callout callout-safe">{FEEDBACK_CONFIG.spreadsheetNote}</p>
 
@@ -328,7 +399,7 @@ export function FeedbackView() {
         )}
 
         <p className="field-hint">
-          セキュリティ上の理由から、外部通信や危険なコード実行を求めるご要望には対応できません。
+          ※ 個人情報・パスワード・機密情報は送信フォームに入力しないでください。
         </p>
       </article>
     </section>

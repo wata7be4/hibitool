@@ -1746,6 +1746,142 @@
     color: var(--color-ink-muted);
   }
 
+  /* Capability Guide (can / cannot) */
+  .capability-guide {
+    container: capability-guide / inline-size;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: clamp(1.15rem, 0.9rem + 1.2vw, 1.75rem);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .capability-guide-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .capability-guide-title {
+    font-size: clamp(1.04rem, 0.98rem + 0.3vw, 1.18rem);
+  }
+
+  .capability-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  @container capability-guide (min-width: 44rem) {
+    .capability-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+  }
+
+  .capability-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+    min-inline-size: 0;
+  }
+
+  .capability-card.is-can {
+    border-color: var(--color-accent-border);
+    background-color: color-mix(in oklab, var(--color-accent) 4%, var(--color-surface));
+  }
+
+  .capability-card.is-cannot {
+    border-color: var(--color-danger-border);
+    background-color: color-mix(in oklab, var(--color-danger) 4%, var(--color-surface));
+  }
+
+  .capability-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .capability-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding-inline: 0.65rem;
+    padding-block: 0.22rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .capability-badge.is-can {
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent);
+    border: 1px solid var(--color-accent-border);
+  }
+
+  .capability-badge.is-cannot {
+    background-color: var(--color-danger-soft);
+    color: var(--color-danger);
+    border: 1px solid var(--color-danger-border);
+  }
+
+  .capability-sub {
+    font-size: 0.78rem;
+    color: var(--color-ink-muted);
+  }
+
+  .capability-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .capability-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding-inline-start: 0.75rem;
+    border-inline-start: 2px solid var(--color-border-strong);
+  }
+
+  .capability-card.is-can .capability-list li {
+    border-inline-start-color: var(--color-accent-border);
+  }
+
+  .capability-card.is-cannot .capability-list li {
+    border-inline-start-color: var(--color-danger-border);
+  }
+
+  .capability-list strong {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+
+  .capability-list span {
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--color-ink-muted);
+  }
+
+  .capability-note {
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--color-ink-muted);
+    padding-block-start: var(--space-2);
+    border-block-start: 1px solid var(--color-border);
+  }
+
   /* Embedded Feedback View */
   .info-card {
     background-color: var(--color-surface);
