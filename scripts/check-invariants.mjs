@@ -225,6 +225,9 @@ function checkOgpMetadata() {
     if (!/<meta\b[^>]*name=["']twitter:card["'][^>]*content=["']summary_large_image["']/i.test(html)) {
       errors.push('index.html is missing twitter:card="summary_large_image".');
     }
+    if (!/<meta\b[^>]*name=["']note:card["'][^>]*content=["']summary_large_image["']/i.test(html)) {
+      errors.push('index.html is missing note:card="summary_large_image".');
+    }
   }
 }
 
