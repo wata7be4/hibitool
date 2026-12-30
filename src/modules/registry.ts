@@ -1,5 +1,6 @@
 import type { ToolModule } from '../types/module';
 import { CharCounterTool } from './char-counter';
+import { CsvFormatterTool } from './csv-formatter';
 import { ImageResizerTool } from './image-resizer';
 import { OshiCalendarTool } from './oshi-calendar';
 import { PasswordGeneratorTool } from './password-generator';
@@ -58,6 +59,31 @@ export const TOOL_MODULES: readonly ToolModule[] = [
     ],
     highlights: ['AI共有用連番タグ', '任意ワード対応'],
     component: TextMaskerTool,
+  },
+  {
+    id: 'csv-formatter',
+    name: 'CSV / TSV 表ビューア＆変換',
+    shortDescription:
+      'Shift_JIS・UTF-8の文字化けを解消して表で確認。CSV・TSV・Markdown表・JSON変換やExcel向けBOM付き保存もブラウザ内だけで完結。',
+    category: 'text',
+    addedAt: '2026-12-31',
+    icon: 'text',
+    keywords: [
+      'csv',
+      'tsv',
+      'excel',
+      'shift_jis',
+      'sjis',
+      '文字化け',
+      '表',
+      'テーブル',
+      'markdown',
+      'json',
+      '変換',
+      '整形',
+    ],
+    highlights: ['Shift_JIS文字化け解消', 'MD表 / JSON / Excel保存'],
+    component: CsvFormatterTool,
   },
   {
     id: 'image-resizer',
