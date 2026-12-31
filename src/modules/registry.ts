@@ -1,6 +1,7 @@
 import type { ToolModule } from '../types/module';
 import { CharCounterTool } from './char-counter';
 import { CsvFormatterTool } from './csv-formatter';
+import { ImageRedactorTool } from './image-redactor';
 import { ImageResizerTool } from './image-resizer';
 import { OshiCalendarTool } from './oshi-calendar';
 import { PasswordGeneratorTool } from './password-generator';
@@ -114,6 +115,32 @@ export const TOOL_MODULES: readonly ToolModule[] = [
     ],
     highlights: ['PDF / AVIF / ICO対応', 'EXIF自動削除'],
     component: ImageResizerTool,
+  },
+  {
+    id: 'image-redactor',
+    name: '画像モザイク・ぼかし・黒塗り',
+    shortDescription:
+      'スクショや写真の個人情報・顔・住所をブラウザ内だけでモザイク・ぼかし・黒塗り加工。保存時にEXIFも自動削除。',
+    category: 'image',
+    addedAt: '2027-01-01',
+    icon: 'image',
+    keywords: [
+      'モザイク',
+      'ぼかし',
+      '黒塗り',
+      '白塗り',
+      '目隠し',
+      '画像',
+      'スクショ',
+      '個人情報',
+      'プライバシー',
+      'exif',
+      'mosaic',
+      'blur',
+      'redact',
+    ],
+    highlights: ['モザイク / ぼかし / 黒塗り', 'EXIF自動削除・Undo可'],
+    component: ImageRedactorTool,
   },
   {
     id: 'qr-generator',

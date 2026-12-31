@@ -1,0 +1,114 @@
+@layer reset, tokens, base, layout, components, utilities;
+
+@layer components {
+  .redactor-toolbar-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+  }
+
+  .redactor-mode-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .redactor-tabs-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    max-inline-size: 100%;
+  }
+
+  .redactor-tabs-wrap .mode-tabs {
+    flex-wrap: wrap;
+    max-inline-size: 100%;
+  }
+
+  .redactor-sliders-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  @container (min-width: 36rem) {
+    .redactor-sliders-grid {
+      grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    }
+  }
+
+  .redactor-range-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .redactor-range {
+    flex: 1 1 auto;
+    inline-size: 100%;
+    min-inline-size: 0;
+    cursor: pointer;
+  }
+
+  .redactor-range-value {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink);
+    min-inline-size: 3.4rem;
+    text-align: end;
+  }
+
+  .redactor-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border-strong);
+    background-color: var(--color-surface-subtle);
+    background-image:
+      linear-gradient(45deg, color-mix(in oklab, var(--color-ink) 5%, transparent) 25%, transparent 25%),
+      linear-gradient(-45deg, color-mix(in oklab, var(--color-ink) 5%, transparent) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, color-mix(in oklab, var(--color-ink) 5%, transparent) 75%),
+      linear-gradient(-45deg, transparent 75%, color-mix(in oklab, var(--color-ink) 5%, transparent) 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    overflow: hidden;
+  }
+
+  .redactor-canvas {
+    display: block;
+    max-inline-size: 100%;
+    max-block-size: min(68dvh, 38rem);
+    inline-size: auto;
+    block-size: auto;
+    border-radius: var(--radius-xs);
+    box-shadow: var(--shadow-card);
+    touch-action: none;
+    cursor: crosshair;
+    user-select: none;
+  }
+
+  .redactor-canvas.is-comparing {
+    cursor: not-allowed;
+    outline: 2px solid var(--color-warn);
+  }
+
+  .redactor-stage-hint {
+    font-size: 0.78rem;
+    color: var(--color-ink-muted);
+    text-align: center;
+  }
+}
