@@ -43,4 +43,16 @@ gsheets readonly read 10DXifr4mEevciesjaew-CuDDwOoPBM5KzNtM8z-6UgM 'responses!A1
 
 # 該当行（例: 5行目）のステータス更新
 gsheets mutate write 10DXifr4mEevciesjaew-CuDDwOoPBM5KzNtM8z-6UgM 'responses!F5:H5' "adopted,2026-12-29,v0.2.0で反映"
+
+# スプレッドシートの応援票・言及数と合わせてモジュール棚卸し・重複診断を実行
+gsheets readonly read 10DXifr4mEevciesjaew-CuDDwOoPBM5KzNtM8z-6UgM 'responses!A1:H200' --json | node scripts/audit-modules.mjs --responses-stdin
 ```
+
+## 5. 「残してほしい」応援票の規約（GAS 再デプロイ不要）
+各ツール画面下の「★ 残してほしい（応援）」ボタンから遷移すると、既存の GAS `ALLOWED_CATEGORIES` を変更せずそのまま記録できる以下のプリセットでフォームが開きます。
+- `category`: `改善要望`
+- `target_tool`: 対象ツール名
+- `title`: `【残してほしい】<対象ツール名>`
+- `detail`: 応援コメント（既定文あり・編集可）
+
+`scripts/audit-modules.mjs` は `status !== 'rejected_unsafe'` かつ `title` が `【残してほしい】` で始まる行を継続保護シグナル（1票あたり +30 点）として自動集計します。

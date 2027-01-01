@@ -10,6 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "check:invariants": "node scripts/check-invariants.mjs",
+    "audit:modules": "node scripts/audit-modules.mjs",
     "verify": "npm run check:invariants && npm test && npm run build"
   },
   "dependencies": {

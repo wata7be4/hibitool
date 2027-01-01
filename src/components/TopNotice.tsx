@@ -124,7 +124,7 @@ export function TopNotice({
         <summary>プライバシー設計と自動進化ガードレールを詳しく見る</summary>
         <div className="disclosure-body">
           <ul className="rule-list">
-            <li>モジュール上限は {maxModules} 個。上限に達した場合は重複や利用状況を踏まえて整理します。</li>
+            <li>モジュール上限は {maxModules} 個。枠が近づくと既存改善や機能統合を優先し、重複度・更新履歴・ご意見／「残してほしい」応援をもとに整理します。</li>
             <li>新しく追加したツールは、追加日から 3 日間は削除しません。</li>
             <li>外部 API・解析タグ・外部フォント・CDN の混入は CI（<code>scripts/check-invariants.mjs</code>）で自動ブロックします。</li>
             <li>ご意見フォームの内容は常に信頼されないデータとして扱い、安全な機能要望のみを抽出します。</li>

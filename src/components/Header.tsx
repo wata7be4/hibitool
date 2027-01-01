@@ -1,10 +1,11 @@
+import type { FeedbackIntent } from '../config/feedback';
 import { MoonIcon, SearchIcon, SproutIcon, SunIcon } from './Icon';
 
 export type ActiveRoute =
   | { kind: 'home' }
-  | { kind: 'tool'; toolId: string }
+  | { kind: 'tool'; toolId: string; redirectedFrom?: string }
   | { kind: 'evolution' }
-  | { kind: 'feedback' };
+  | { kind: 'feedback'; toolId?: string; intent?: FeedbackIntent };
 
 interface HeaderProps {
   route: ActiveRoute;

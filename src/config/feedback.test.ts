@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
+  FEEDBACK_KEEP_TITLE_PREFIX,
   FEEDBACK_MAX_DETAIL,
   FEEDBACK_MAX_TITLE,
+  buildFeedbackHref,
+  buildFeedbackPreset,
+  parseFeedbackRouteParams,
   validateFeedbackSubmission,
   validateGasEndpointUrl,
 } from './feedback';
@@ -58,5 +62,44 @@ describe('feedback GAS endpoint and submission validation', () => {
         detail: 'あ'.repeat(FEEDBACK_MAX_DETAIL + 1),
       }).valid,
     ).toBe(false);
+  });
+
+  it('builds and parses feedback route params safely', () => {
+    expect(buildFeedbackHref('char-counter', 'keep')).toBe(
+      '#/feedback?tool=char-counter&intent=keep',
+    );
+    expect(parseFeedbackRouteParams('tool=char-counter&intent=keep')).toEqual({
+      toolId: 'char-counter',
+      intent: 'keep',
+    });
+    expect(parseFeedbackRouteParams('tool=qr-generator&intent=improve')).toEqual({
+      toolId: 'qr-generator',
+      intent: 'improve',
+    });
+    expect(parseFeedbackRouteParams('tool=qr-generator&intent=unknown')).toEqual({
+      toolId: 'qr-generator',
+      intent: undefined,
+    });
+  });
+
+  it('builds compatible presets for keep, improve, and default intents', () => {
+    expect(buildFeedbackPreset('文字数・行数カウント', 'keep')).toEqual({
+      category: '改善要望',
+      targetTool: '文字数・行数カウント',
+      title: `${FEEDBACK_KEEP_TITLE_PREFIX}文字数・行数カウント`,
+      detail: 'よく使っているので、上限整理の際も残してほしいです。',
+    });
+    expect(buildFeedbackPreset('QRコード生成', 'improve')).toEqual({
+      category: '改善要望',
+      targetTool: 'QRコード生成',
+      title: '',
+      detail: '',
+    });
+    expect(buildFeedbackPreset(undefined, undefined)).toEqual({
+      category: '機能リクエスト',
+      targetTool: '新規ツール希望',
+      title: '',
+      detail: '',
+    });
   });
 });

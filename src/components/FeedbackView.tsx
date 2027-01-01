@@ -5,30 +5,40 @@ import {
   FEEDBACK_MAX_DETAIL,
   FEEDBACK_MAX_TITLE,
   type FeedbackCategory,
+  type FeedbackIntent,
+  buildFeedbackPreset,
   getConfiguredFeedbackEndpointUrl,
   validateFeedbackSubmission,
   validateGasEndpointUrl,
 } from '../config/feedback';
-import { TOOL_MODULES } from '../modules/registry';
+import { TOOL_MODULES, getToolModuleById } from '../modules/registry';
 
 type SubmitStatus = 'idle' | 'submitting' | 'submitted';
 
-export function FeedbackView() {
+interface FeedbackViewProps {
+  initialToolId?: string;
+  initialIntent?: FeedbackIntent;
+}
+
+export function FeedbackView({ initialToolId, initialIntent }: FeedbackViewProps) {
   const titleId = useId();
   const detailId = useId();
   const toolSelectId = useId();
   const testEndpointId = useId();
   const iframeName = `hibitool-feedback-target-${useId().replace(/:/g, '')}`;
 
+  const initialTool = initialToolId ? getToolModuleById(initialToolId) : undefined;
+  const preset = buildFeedbackPreset(initialTool?.name, initialIntent);
+
   const configuredEndpoint = getConfiguredFeedbackEndpointUrl();
   const [testEndpointInput, setTestEndpointInput] = useState('');
   const [appliedTestEndpoint, setAppliedTestEndpoint] = useState<string | null>(null);
   const [endpointError, setEndpointError] = useState('');
 
-  const [category, setCategory] = useState<FeedbackCategory>('機能リクエスト');
-  const [targetTool, setTargetTool] = useState('新規ツール希望');
-  const [title, setTitle] = useState('');
-  const [detail, setDetail] = useState('');
+  const [category, setCategory] = useState<FeedbackCategory>(preset.category);
+  const [targetTool, setTargetTool] = useState(preset.targetTool);
+  const [title, setTitle] = useState(preset.title);
+  const [detail, setDetail] = useState(preset.detail);
   const [formError, setFormError] = useState('');
   const [status, setStatus] = useState<SubmitStatus>('idle');
 
@@ -185,6 +195,13 @@ export function FeedbackView() {
 
       <article className="info-card">
         <p className="callout callout-safe">{FEEDBACK_CONFIG.spreadsheetNote}</p>
+
+        {initialIntent === 'keep' && initialTool && (
+          <p className="callout callout-safe">
+            <strong>「残してほしい」応援モード（{initialTool.name}）</strong>
+            ：送信された支持数は、12枠の上限整理・統合時の継続保護の判断材料として活用します（このまま送信することも、コメントを書き足すこともできます）。
+          </p>
+        )}
 
         {!activeEndpoint && (
           <div className="callout callout-warn stack-sm">

@@ -1746,6 +1746,45 @@
     color: var(--color-ink-muted);
   }
 
+  /* Opt-in Tool Feedback Bar */
+  .tool-feedback-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-4);
+    padding: var(--space-4) clamp(1rem, 0.85rem + 1vw, 1.5rem);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .tool-feedback-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-inline-size: 0;
+    flex: 1 1 16rem;
+  }
+
+  .tool-feedback-copy strong {
+    font-size: 0.9rem;
+    color: var(--color-ink);
+  }
+
+  .tool-feedback-copy span {
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--color-ink-muted);
+  }
+
+  .tool-feedback-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
   /* Capability Guide (can / cannot) */
   .capability-guide {
     container: capability-guide / inline-size;

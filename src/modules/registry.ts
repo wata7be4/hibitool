@@ -224,3 +224,26 @@ export const TOOL_MODULES: readonly ToolModule[] = [
 export function getToolModuleById(id: string): ToolModule | undefined {
   return TOOL_MODULES.find((mod) => mod.id === id);
 }
+
+/**
+ * ツール統合・改名時の旧ID → 新ID リダイレクトマップ。
+ * 統合後も既存ブックマーク（#/tool/<old-id>）を壊さないために使用する。
+ */
+export const LEGACY_TOOL_REDIRECTS: Readonly<Record<string, string>> = {};
+
+export function resolveToolModule(
+  id: string,
+): { module: ToolModule; redirectedFrom?: string } | undefined {
+  const direct = getToolModuleById(id);
+  if (direct) {
+    return { module: direct };
+  }
+  const mappedId = LEGACY_TOOL_REDIRECTS[id];
+  if (mappedId) {
+    const target = getToolModuleById(mappedId);
+    if (target) {
+      return { module: target, redirectedFrom: id };
+    }
+  }
+  return undefined;
+}

@@ -8,6 +8,64 @@ export type FeedbackCategory = (typeof FEEDBACK_CATEGORIES)[number];
 
 export const FEEDBACK_MAX_TITLE = 120;
 export const FEEDBACK_MAX_DETAIL = 1500;
+export const FEEDBACK_KEEP_TITLE_PREFIX = '【残してほしい】';
+
+export type FeedbackIntent = 'request' | 'improve' | 'keep';
+
+export function buildFeedbackHref(toolId: string, intent: 'keep' | 'improve'): string {
+  return `#/feedback?tool=${encodeURIComponent(toolId)}&intent=${intent}`;
+}
+
+export function parseFeedbackRouteParams(rawQuery: string): {
+  toolId?: string;
+  intent?: FeedbackIntent;
+} {
+  const params = new URLSearchParams(rawQuery);
+  const rawTool = params.get('tool')?.trim();
+  const rawIntent = params.get('intent')?.trim();
+  const intent: FeedbackIntent | undefined =
+    rawIntent === 'request' || rawIntent === 'improve' || rawIntent === 'keep'
+      ? rawIntent
+      : undefined;
+
+  return {
+    toolId: rawTool ? rawTool : undefined,
+    intent,
+  };
+}
+
+export function buildFeedbackPreset(
+  toolName: string | undefined,
+  intent: FeedbackIntent | undefined,
+): {
+  category: FeedbackCategory;
+  targetTool: string;
+  title: string;
+  detail: string;
+} {
+  if (intent === 'keep' && toolName) {
+    return {
+      category: '改善要望',
+      targetTool: toolName,
+      title: `${FEEDBACK_KEEP_TITLE_PREFIX}${toolName}`,
+      detail: 'よく使っているので、上限整理の際も残してほしいです。',
+    };
+  }
+  if (intent === 'improve' && toolName) {
+    return {
+      category: '改善要望',
+      targetTool: toolName,
+      title: '',
+      detail: '',
+    };
+  }
+  return {
+    category: '機能リクエスト',
+    targetTool: toolName ?? '新規ツール希望',
+    title: '',
+    detail: '',
+  };
+}
 
 export const FEEDBACK_CONFIG = {
   /**

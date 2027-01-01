@@ -7,7 +7,8 @@ import { Header, type ActiveRoute } from './components/Header';
 import { PinIcon, ToolIcon } from './components/Icon';
 import { PrivacyInspectorDialog } from './components/PrivacyInspectorDialog';
 import { TopNotice } from './components/TopNotice';
-import { MAX_MODULES, TOOL_MODULES, getToolModuleById } from './modules/registry';
+import { buildFeedbackHref, parseFeedbackRouteParams } from './config/feedback';
+import { MAX_MODULES, TOOL_MODULES, getToolModuleById, resolveToolModule } from './modules/registry';
 import type { ToolCategory } from './types/module';
 import {
   applyColorSchemeMeta,
@@ -34,17 +35,23 @@ const FILTER_OPTIONS: readonly { value: 'all' | 'pinned' | ToolCategory; label: 
 ];
 
 function parseHashRoute(hash: string): ActiveRoute {
-  const path = hash.replace(/^#/, '') || '/';
-  if (path === '/evolution') {
+  const rawPath = hash.replace(/^#/, '') || '/';
+  const [pathname, rawQuery = ''] = rawPath.split('?');
+  if (pathname === '/evolution') {
     return { kind: 'evolution' };
   }
-  if (path === '/feedback') {
-    return { kind: 'feedback' };
+  if (pathname === '/feedback') {
+    return { kind: 'feedback', ...parseFeedbackRouteParams(rawQuery) };
   }
-  if (path.startsWith('/tool/')) {
-    const toolId = decodeURIComponent(path.slice('/tool/'.length).split('?')[0] ?? '');
-    if (getToolModuleById(toolId)) {
-      return { kind: 'tool', toolId };
+  if (pathname.startsWith('/tool/')) {
+    const toolId = decodeURIComponent(pathname.slice('/tool/'.length));
+    const resolved = resolveToolModule(toolId);
+    if (resolved) {
+      return {
+        kind: 'tool',
+        toolId: resolved.module.id,
+        redirectedFrom: resolved.redirectedFrom,
+      };
     }
   }
   return { kind: 'home' };
@@ -362,17 +369,52 @@ export function App() {
                 <h1 id="active-tool-heading">{activeTool.name}</h1>
                 <p className="text-muted">{activeTool.shortDescription}</p>
               </div>
+              {route.redirectedFrom && (
+                <p className="callout callout-safe">
+                  旧ツール（<code>{route.redirectedFrom}</code>）は「{activeTool.name}
+                  」へ統合されました。引き続きこちらでご利用いただけます。
+                </p>
+              )}
             </div>
 
             <div className="workspace-panel">
               <ActiveToolComponent />
             </div>
+
+            <aside className="tool-feedback-bar" aria-label="このツールへのフィードバック">
+              <div className="tool-feedback-copy">
+                <strong>このツールは役に立ちましたか？</strong>
+                <span>
+                  「残してほしい」応援や改善要望は、12枠の上限整理の判断材料になります（送信ボタンを押すまで外部通信ゼロ）。
+                </span>
+              </div>
+              <div className="tool-feedback-actions">
+                <a
+                  href={buildFeedbackHref(activeTool.id, 'keep')}
+                  className="btn btn-subtle btn-sm"
+                >
+                  ★ 残してほしい（応援）
+                </a>
+                <a
+                  href={buildFeedbackHref(activeTool.id, 'improve')}
+                  className="btn btn-sm"
+                >
+                  改善・不具合を伝える
+                </a>
+              </div>
+            </aside>
           </section>
         )}
 
         {route.kind === 'evolution' && <EvolutionLogView />}
 
-        {route.kind === 'feedback' && <FeedbackView />}
+        {route.kind === 'feedback' && (
+          <FeedbackView
+            key={`${route.toolId ?? ''}:${route.intent ?? ''}`}
+            initialToolId={route.toolId}
+            initialIntent={route.intent}
+          />
+        )}
       </main>
 
       <Footer />

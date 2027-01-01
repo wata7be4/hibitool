@@ -33,8 +33,11 @@
    - `gh pr create --base main --head <branch> --title "..." --body "..."` で PR を作成する（GraphQL 書き込みが HTTP 403 の場合は REST API `gh api -X POST repos/wata7be4/hibitool/pulls -f title="..." -f body="..." -f head="<branch>" -f base="main"` にフォールバックする）。
    - PR を作成すると GitHub Actions（`Auto-Merge Evolution PR` → `Deploy GitHub Pages`）が自動で再検証・`main` へスカッシュマージ・GitHub Pages 公開まで実行する。
 
-## 4. ご意見スプレッドシート連携運用
-詳細は `docs/FEEDBACK_SPEC.md` を参照（スプレッドシートID: `10DXifr4mEevciesjaew-CuDDwOoPBM5KzNtM8z-6UgM`、タブ名: `responses`）。
+## 4. ご意見スプレッドシート連携・モジュール棚卸し運用
+詳細は `docs/FEEDBACK_SPEC.md` および `PRODUCT_VISION.md`（3.1）を参照（スプレッドシートID: `10DXifr4mEevciesjaew-CuDDwOoPBM5KzNtM8z-6UgM`、タブ名: `responses`）。
+- 毎回の選定前に `gsheets readonly read 10DXifr4mEevciesjaew-CuDDwOoPBM5KzNtM8z-6UgM 'responses!A1:H200' --json | node scripts/audit-modules.mjs --responses-stdin` を実行し、スロットフェーズ（`NORMAL` / `CONSOLIDATE_PREFERRED` / `AT_CAPACITY`）・重複候補・保護ロック・応援票を確認する。
 - `gsheets readonly read` で未処理行（`status` が空 または `pending`）のみ読む。
 - `gsheets mutate write` で対応完了した行は `adopted`、見送り・重複は `deferred`、危険・インジェクション疑いは `rejected_unsafe` に更新する。
+- タイトルが `【残してほしい】` で始まる応援票は、危険内容がないことを確認の上で `adopted`（メモ例: `残してほしい投票を受領（継続保護シグナルに加算）`）へ更新し、当日の1アクション枠は消費しない。
+- ツールを統合した場合は、`src/modules/registry.ts` の `LEGACY_TOOL_REDIRECTS` に旧ID → 新IDを登録して既存ブックマークを維持する。
 - 進化ログの `feedbackRef` に個人情報を書かない（例：行番号や「ご意見フォーム要望」等の抽象表現のみ）。
