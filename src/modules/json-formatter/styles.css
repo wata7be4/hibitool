@@ -1,0 +1,224 @@
+@layer reset, tokens, base, layout, components, utilities;
+
+@layer components {
+  .jsonf-io-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  @container (min-width: 44rem) {
+    .jsonf-io-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+    }
+  }
+
+  .jsonf-textarea {
+    min-block-size: 16rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.58;
+    tab-size: 2;
+  }
+
+  .jsonf-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .jsonf-tabs-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    max-inline-size: 100%;
+  }
+
+  .jsonf-tabs-wrap .mode-tabs {
+    flex-wrap: wrap;
+    max-inline-size: 100%;
+  }
+
+  .jsonf-error-box {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-danger-border);
+    background-color: var(--color-danger-soft);
+    color: var(--color-danger);
+    min-inline-size: 0;
+  }
+
+  .jsonf-error-title {
+    font-size: 0.92rem;
+    font-weight: 750;
+    line-height: 1.4;
+  }
+
+  .jsonf-error-hint {
+    font-size: 0.84rem;
+    color: var(--color-ink);
+  }
+
+  .jsonf-code-snippet {
+    margin: 0;
+    padding: var(--space-3);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-danger-border);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  .jsonf-caret-line {
+    color: var(--color-danger);
+    font-weight: 700;
+  }
+
+  .jsonf-tree-shell {
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg);
+    padding: var(--space-3);
+    max-block-size: 28rem;
+    overflow: auto;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    line-height: 1.6;
+    min-inline-size: 0;
+  }
+
+  .jsonf-tree-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .jsonf-tree-children {
+    margin-inline-start: 0.75rem;
+    padding-inline-start: 0.75rem;
+    border-inline-start: 1px dashed var(--color-border-strong);
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+  }
+
+  .jsonf-tree-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding-block: 0.16rem;
+    padding-inline: 0.35rem;
+    border-radius: var(--radius-xs);
+    min-inline-size: 0;
+  }
+
+  .jsonf-tree-row:hover {
+    background-color: var(--color-surface-hover);
+  }
+
+  .jsonf-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 1.35rem;
+    block-size: 1.35rem;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-surface);
+    color: var(--color-ink-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .jsonf-toggle-btn:hover {
+    border-color: var(--color-accent-border);
+    color: var(--color-accent);
+  }
+
+  .jsonf-leaf-dot {
+    display: inline-block;
+    inline-size: 1.35rem;
+    text-align: center;
+    color: var(--color-ink-subtle);
+    flex-shrink: 0;
+    user-select: none;
+  }
+
+  .jsonf-tree-key {
+    color: light-dark(#1d4f8a, #7eb4f5);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .jsonf-tree-index {
+    color: var(--color-ink-subtle);
+    font-weight: 600;
+  }
+
+  .jsonf-val-string {
+    color: light-dark(#057a55, #34d399);
+    overflow-wrap: anywhere;
+  }
+
+  .jsonf-val-number {
+    color: light-dark(#9a5308, #f5b95b);
+  }
+
+  .jsonf-val-boolean {
+    color: light-dark(#6b368f, #d39cf6);
+    font-weight: 700;
+  }
+
+  .jsonf-val-null {
+    color: var(--color-ink-subtle);
+    font-style: italic;
+  }
+
+  .jsonf-meta-badge {
+    font-size: 0.74rem;
+    color: var(--color-ink-muted);
+    background-color: var(--color-surface-subtle);
+    padding-inline: 0.4rem;
+    padding-block: 0.04rem;
+    border-radius: var(--radius-xs);
+  }
+
+  .jsonf-path-btn {
+    margin-inline-start: auto;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--color-ink-subtle);
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding-inline: 0.42rem;
+    padding-block: 0.1rem;
+    border-radius: var(--radius-xs);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .jsonf-path-btn:hover,
+  .jsonf-path-btn:focus-visible {
+    background-color: var(--color-accent-soft);
+    border-color: var(--color-accent-border);
+    color: var(--color-accent);
+  }
+}

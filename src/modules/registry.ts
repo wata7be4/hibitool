@@ -3,6 +3,7 @@ import { CharCounterTool } from './char-counter';
 import { CsvFormatterTool } from './csv-formatter';
 import { ImageRedactorTool } from './image-redactor';
 import { ImageResizerTool } from './image-resizer';
+import { JsonFormatterTool } from './json-formatter';
 import { OshiCalendarTool } from './oshi-calendar';
 import { PasswordGeneratorTool } from './password-generator';
 import { QrGeneratorTool } from './qr-generator';
@@ -85,6 +86,32 @@ export const TOOL_MODULES: readonly ToolModule[] = [
     ],
     highlights: ['Shift_JIS文字化け解消', 'MD表 / JSON / Excel保存'],
     component: CsvFormatterTool,
+  },
+  {
+    id: 'json-formatter',
+    name: 'JSON 整形・エラー診断・ツリー',
+    shortDescription:
+      'APIレスポンスや設定JSONを端末内だけで整形・圧縮・構文診断。JSONC修復、JSONL変換、ツリー検索・パスコピーにも対応。',
+    category: 'text',
+    addedAt: '2027-01-02',
+    icon: 'text',
+    keywords: [
+      'json',
+      'jsonl',
+      'ndjson',
+      'jsonc',
+      '整形',
+      'フォーマット',
+      '圧縮',
+      'minify',
+      '構文',
+      'エラー',
+      'ツリー',
+      'jsonpath',
+      'unicode',
+    ],
+    highlights: ['構文エラー位置診断', 'ツリー検索・JSONL対応'],
+    component: JsonFormatterTool,
   },
   {
     id: 'image-resizer',
